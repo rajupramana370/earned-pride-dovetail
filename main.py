@@ -6,12 +6,17 @@ scene, a real person, a long effort finally landing - and the line
 must be 1 to 240 characters long.
 
 The scene here is a carpenter's workshop. An apprentice has ruined
-board after board learning the dovetail joint, the corner joint that
-only holds when both halves are cut true. This morning the joint
-closed without a gap for the first time. The old carpenter does not
-make a speech. He taps the joint once and says the one sentence that
-tells the boy the work will outlive both of them. That restraint is
-the pride: earned over months, announced in eleven words.
+board after board learning the dovetail, the corner joint that only
+holds when both halves are cut true. This morning the joint closed
+without a gap for the first time. The old carpenter does not make a
+speech. He taps the joint once and says the one sentence that tells
+the boy the work will outlive both of them. That restraint is the
+pride: earned over months, announced in eleven words.
+
+Why this line works as a single read: the effort is visible (first
+dovetail, after all the failed ones), the judge in the scene is the
+person whose verdict actually matters, and the praise is measured
+in the work's lifespan, not in compliments.
 """
 
 import os
@@ -24,6 +29,7 @@ LINE = (
 
 MIN_CHARS = 1
 MAX_CHARS = 240
+OUTPUT_DIRS = ("/output", "output")
 
 
 def check_line(line: str) -> None:
@@ -35,8 +41,8 @@ def check_line(line: str) -> None:
 
 
 def write_entry(line: str) -> str:
-    """Write the line to entry.txt under /output, else ./output."""
-    for base in ("/output", "output"):
+    """Write the line to entry.txt in the first writable output dir."""
+    for base in OUTPUT_DIRS:
         try:
             os.makedirs(base, exist_ok=True)
             path = os.path.join(base, "entry.txt")

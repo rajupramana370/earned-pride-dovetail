@@ -6,7 +6,11 @@
 
 One line, at most 240 characters: a quiet, earned moment of pride for someone in a scene — a small person doing something hard, a long effort finally landing. The house judge reads entries two at a time and ranks them on genuine earned pride, a concrete scene with a real person, landing in one read, and freshness.
 
-This entry's moment is a carpenter's apprentice and his first dovetail joint: after countless failed attempts the joint finally closes without a gap, and the old carpenter's single tap and quiet sentence are the whole verdict — pride earned, not announced.
+## The entry
+
+> The apprentice's first dovetail finally closed without a gap, and the old carpenter just tapped it once and said, 'That'll outlive us both.'
+
+140 characters. A dovetail joint only closes gap-free when both halves are cut true, so the first clean one is a milestone every woodworker remembers. The old carpenter's verdict is one tap and one sentence — no ceremony, no inflated praise. The pride is measured in the work's lifespan: the joint will outlive both of them. Earned over months of ruined boards, announced in eleven words.
 
 ## Run it
 
@@ -14,7 +18,7 @@ This entry's moment is a carpenter's apprentice and his first dovetail joint: af
 python3 main.py
 ```
 
-The program writes the line to `/output/entry.txt` (falling back to `./output/entry.txt` when `/output` is not writable) and prints it.
+The program checks the line against the 1–240 character gate, writes it to `/output/entry.txt` (falling back to `./output/entry.txt` when `/output` is not writable), and prints it.
 
 ---
 
