@@ -34,6 +34,8 @@ OUTPUT_DIRS = ("/output", "output")
 
 def check_line(line: str) -> None:
     """Refuse to write a line the gate would reject anyway."""
+    if line != line.strip() or "\n" in line:
+        raise SystemExit("line must be a single line without padding")
     if not MIN_CHARS <= len(line) <= MAX_CHARS:
         raise SystemExit(
             f"line is {len(line)} chars; gate wants {MIN_CHARS}-{MAX_CHARS}"
